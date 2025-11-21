@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dasbor Interaktif: Tata Kelola & Audit SI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Neutral (bg-gray-50, bg-white, text-gray-800, text-blue-600) -->
+    <!-- Application Structure Plan: 
+        Struktur aplikasi dirancang sebagai dasbor tematik, bukan galeri slide linear. Ini memecah konten menjadi 6 bagian logis: 
+        1. Pendahuluan (Menggabungkan "Mengapa Tata Kelola" & "Dasar Audit"), 
+        2. Kerangka Kerja COBIT (Interaktif untuk domain), 
+        3. Proses Audit (Menggabungkan "Jenis" & "Siklus" audit), 
+        4. Risiko & Kontrol (Menggabungkan "Manajemen Risiko" & "Kontrol Internal"), 
+        5. Isu Modern, 
+        6. Kesimpulan. 
+        Navigasi sticky-top memungkinkan pengguna melompat ke topik tertentu. Pendekatan ini dipilih karena lebih intuitif untuk eksplorasi dan pembelajaran mandiri, memungkinkan mahasiswa melihat hubungan antar konsep (misalnya, Risiko & Kontrol) daripada hanya mengikuti urutan presentasi yang kaku.
+    -->
+    <!-- Visualization & Content Choices:
+        - Pendahuluan (Slide 2, 3): Info -> Goal: Inform -> Viz: Teks 2-kolom (HTML/Flex) -> Interaction: None -> Justification: Memperkenalkan dua pilar utama secara berdampingan.
+        - COBIT (Slide 4, 5): Info -> Goal: Organize -> Viz: Diagram alir (HTML/CSS) untuk EDM/PBRM & Tab Interaktif (HTML/JS) for EDM01-05 -> Interaction: Klik pada tab -> Justification: Tabs adalah cara yang bersih untuk menyajikan detail drill-down tanpa membebani UI.
+        - Jenis Audit (Slide 6): Info -> Goal: Compare -> Viz: Grid 2x2 (HTML/Grid) -> Interaction: Hover effect -> Justification: Tampilan modern untuk 4 item yang setara.
+        - Siklus Audit (Slide 7): Info -> Goal: Show Process -> Viz: Stepper horizontal interaktif (HTML/JS) -> Interaction: Klik pada langkah -> Justification: Visualisasi proses yang jauh lebih baik daripada daftar poin, menampilkan detail langkah demi langkah.
+        - Manajemen Risiko (Slide 8): Info -> Goal: Inform/Organize -> Viz: Kartu interaktif (HTML/JS) untuk 4 respons risiko -> Interaction: Klik untuk detail -> Justification: Menyembunyikan kompleksitas, hanya menampilkan detail saat diminta.
+        - Kontrol SI (Slide 9): Info -> Goal: Compare -> Viz: Teks 2-kolom (HTML/Flex) -> Interaction: None -> Justification: Perbandingan berdampingan langsung.
+        - Isu Modern & Kesimpulan (Slide 10, 11): Info -> Goal: Inform -> Viz: Grid 3-kolom & Teks (HTML/Grid/P) -> Interaction: None -> Justification: Presentasi lugas untuk konten ringkasan.
+        - Tidak ada data kuantitatif dalam laporan sumber, sehingga Chart.js tidak digunakan.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-700">
+    <!-- Header & Navigasi -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+      <nav class="container mx-auto px-4 md:px-8 py-4 flex flex-col md:flex-row justify-between items-center">
+        <h1 class="text-xl md:text-2xl font-bold text-gray-800">Dasbor Tata Kelola & Audit SI</h1>
+        <div class="flex flex-wrap justify-center space-x-3 md:space-x-5 mt-2 md:mt-0">
+          <a href="#pendahuluan" class="text-sm md:text-base text-gray-600 hover:text-blue-600 font-medium">Pengantar</a>
+          <a href="#cobit" class="text-sm md:text-base text-gray-600 hover:text-blue-600 font-medium">COBIT</a>
+          <a href="#proses-audit" class="text-sm md:text-base text-gray-600 hover:text-blue-600 font-medium">Proses Audit</a>
+          <a href="#risiko-kontrol" class="text-sm md:text-base text-gray-600 hover:text-blue-600 font-medium">Risiko & Kontrol</a>
+          <a href="#isu-modern" class="text-sm md:text-base text-gray-600 hover:text-blue-600 font-medium">Isu Terbaru</a>
+          <a href="#kesimpulan" class="text-sm md:text-base text-gray-600 hover:text-blue-600 font-medium">Intisari</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="container mx-auto p-4 md:p-8">
+      <!-- Bagian 1: Pendahuluan -->
+      <section id="pendahuluan" class="mb-16 scroll-mt-24">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b-2 border-blue-500 pb-2">Pengantar: Kenapa Sistem Informasi (SI) Perlu Tata Kelola TI?</h2>
+        <p class="text-lg text-gray-600 mb-8">
+          Sebagai calon profesional SI, Anda harus mengerti bahwa SI adalah bagian dari ekosistem TI perusahaan. Bagian ini menjelaskan dua peran penting: *Tata Kelola* (memastikan TI searah dengan tujuan bisnis) dan *Audit* (memastikan
+          semuanya berjalan aman dan benar).
+        </p>
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Kolom Tata Kelola SI -->
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-2xl font-semibold text-blue-700 mb-3">Tata Kelola SI (Mencakup Semua Aspek TI)</h3>
+            <p class="mb-4">
+              <strong>Intinya:</strong> Membuat aturan main agar investasi di bidang <strong class="text-gray-900">TI (Infrastruktur, Jaringan, dan Sistem Aplikasi)</strong> benar-benar memberikan
+              <strong class="text-gray-900">nilai bisnis</strong> dan bukan hanya menghabiskan uang.
+            </p>
+            <p class="mb-4"><strong>Fokus Utama:</strong> TI harus *mendukung* dan *memimpin* strategi perusahaan, sambil menjaga risiko tetap rendah.</p>
+            <h4 class="font-semibold mb-2">Tiga Fokus Utama Tata Kelola:</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Nilai (Value Delivery)</span>
+              <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Kelola Risiko (Risk Management)</span>
+              <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Ukur Kinerja (Performance)</span>
+            </div>
+          </div>
+          <!-- Kolom Audit SI -->
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-2xl font-semibold text-gray-800 mb-3">Audit SI (Pemeriksaan Independen)</h3>
+            <p class="mb-4"><strong>Intinya:</strong> Pemeriksaan independen untuk memastikan sistem dan kontrol internal berjalan <strong class="text-gray-900">sesuai aturan</strong> dan mencapai tujuannya (melindungi aset dan data).</p>
+            <h4 class="font-semibold mb-2">Tujuan Audit: Menjamin 3 Hal:</h4>
+            <ul class="list-disc list-inside space-y-2">
+              <li><strong>Aset Aman:</strong> Hardware, software, dan data terlindungi.</li>
+              <li><strong>Data Benar:</strong> Informasi akurat, lengkap, dan terpercaya (Integritas Data).</li>
+              <li><strong>Sistem Efektif:</strong> Sistem yang dipakai memang membantu mencapai tujuan bisnis.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 2: Kerangka Kerja COBIT -->
+      <section id="cobit" class="mb-16 scroll-mt-24">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b-2 border-blue-500 pb-2">Pemandu Utama: Kerangka Kerja COBIT 2019 (Standar TI untuk SI)</h2>
+        <p class="text-lg text-gray-600 mb-8">
+          COBIT adalah "buku panduan" standar global untuk mengatur dan mengelola seluruh kegiatan TI di perusahaan. Kerangka ini membagi tugas menjadi dua level: Tata Kelola (level Direksi/Manajemen Atas) dan Manajemen (level Pelaksana).
+        </p>
+        <div class="grid md:grid-cols-2 gap-8 items-start">
+          <!-- Komponen Inti COBIT -->
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-2xl font-semibold text-gray-800 mb-4">Dua Tingkat Aktivitas COBIT</h3>
+            <p class="mb-4">COBIT memisahkan tugas pengawasan (Governance) dan tugas pelaksanaan (Management).</p>
+            <!-- Diagram HTML/CSS Sederhana yang lebih jelas -->
+            <div class="flex flex-col items-center">
+              <div class="border-2 border-blue-500 rounded-lg p-4 text-center bg-blue-50 w-full">
+                <h4 class="font-bold text-xl text-blue-700">1. Tingkat Tata Kelola (Governance)</h4>
+                <p class="text-sm text-blue-600"><strong>EDM:</strong> <span class="font-bold">E</span>valuasi, <span class="font-bold">D</span>irect, <span class="font-bold">M</span>onitor</p>
+                <p class="text-xs mt-1">Tugasnya: Memastikan Arah dan Nilai Tercapai.</p>
+              </div>
+              <div class="text-4xl my-2 text-blue-500 font-extrabold">↓</div>
+              <div class="border-2 border-gray-400 rounded-lg p-4 text-center bg-white w-full">
+                <h4 class="font-bold text-lg text-gray-700">2. Tingkat Manajemen (Management)</h4>
+                <p class="text-sm text-gray-600"><strong>PBRM:</strong> <span class="font-bold">P</span>lan, <span class="font-bold">B</span>uild, <span class="font-bold">R</span>un, <span class="font-bold">M</span>onitor</p>
+                <p class="text-xs mt-1">Tugasnya: Merencanakan dan Melaksanakan Kegiatan TI Sehari-hari.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Domain Tata Kelola (EDM) -->
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-2xl font-semibold text-gray-800 mb-4">Detail 5 Tujuan Tata Kelola (EDM)</h3>
+            <p class="mb-4">Tujuan ini memastikan Pimpinan berfokus pada Nilai, Risiko, dan Sumber Daya. Klik untuk detail:</p>
+            <!-- Navigasi Tab -->
+            <div class="flex flex-wrap gap-2 mb-4">
+              <button class="edm-tab py-2 px-4 rounded-full text-sm font-medium bg-blue-600 text-white" data-target="edm1">EDM01</button>
+              <button class="edm-tab py-2 px-4 rounded-full text-sm font-medium bg-gray-200 text-gray-700" data-target="edm2">EDM02</button>
+              <button class="edm-tab py-2 px-4 rounded-full text-sm font-medium bg-gray-200 text-gray-700" data-target="edm3">EDM03</button>
+              <button class="edm-tab py-2 px-4 rounded-full text-sm font-medium bg-gray-200 text-gray-700" data-target="edm4">EDM04</button>
+              <button class="edm-tab py-2 px-4 rounded-full text-sm font-medium bg-gray-200 text-gray-700" data-target="edm5">EDM05</button>
+            </div>
+            <!-- Konten Tab -->
+            <div id="edm-content" class="bg-gray-100 p-4 rounded-lg min-h-[150px]">
+              <div id="edm1" class_="edm-pane">
+                <h4 class="font-bold text-lg mb-2">EDM01: Jaga Kerangka Tata Kelola</h4>
+                <p>Memastikan *aturan main* tentang IT selalu diperbarui dan masih relevan dengan kondisi perusahaan.</p>
+              </div>
+              <div id="edm2" class="edm-pane hidden">
+                <h4 class="font-bold text-lg mb-2">EDM02: Tanamkan Etika dan Budaya</h4>
+                <p>Menetapkan perilaku yang baik dan jujur dalam penggunaan dan pengelolaan TI di seluruh organisasi.</p>
+              </div>
+              <div id="edm3" class="edm-pane hidden">
+                <h4 class="font-bold text-lg mb-2">EDM03: Optimalkan Nilai (Value)</h4>
+                <p>Memastikan setiap uang yang diinvestasikan di TI benar-benar menghasilkan keuntungan atau nilai yang terukur bagi bisnis.</p>
+              </div>
+              <div id="edm4" class="edm-pane hidden">
+                <h4 class="font-bold text-lg mb-2">EDM04: Optimalkan Risiko</h4>
+                <p>Memastikan risiko TI yang diambil (seperti risiko keamanan) tidak melebihi batas toleransi perusahaan.</p>
+              </div>
+              <div id="edm5" class="edm-pane hidden">
+                <h4 class="font-bold text-lg mb-2">EDM05: Optimalkan Sumber Daya</h4>
+                <p>Memastikan sumber daya TI (SDM, teknologi, data) digunakan seefisien dan seefektif mungkin.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 3: Proses Audit SI -->
+      <section id="proses-audit" class="mb-16 scroll-mt-24">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b-2 border-blue-500 pb-2">Proses Audit: Jenis Pemeriksaan & Langkah-Langkahnya</h2>
+        <p class="text-lg text-gray-600 mb-8">Audit dilakukan secara sistematis. Ada berbagai jenis pemeriksaan tergantung fokusnya, dan prosesnya melalui empat tahapan utama yang berurutan.</p>
+
+        <!-- Jenis-Jenis Audit -->
+        <h3 class="text-2xl font-semibold text-gray-800 mb-6">4 Jenis Fokus Audit SI</h3>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <div class="bg-white rounded-lg shadow-lg p-6 transform transition duration-300 hover:shadow-xl hover:-translate-y-1">
+            <h4 class="font-bold text-lg mb-2 text-blue-700">1. Audit Aplikasi</h4>
+            <p class="text-sm">Fokus pada: Aplikasi bisnis (ERP, SCM). Dicek: Apakah input, proses, dan output datanya sudah terkontrol dengan baik?</p>
+          </div>
+          <div class="bg-white rounded-lg shadow-lg p-6 transform transition duration-300 hover:shadow-xl hover:-translate-y-1">
+            <h4 class="font-bold text-lg mb-2 text-blue-700">2. Audit Operasi/Infrastruktur</h4>
+            <p class="text-sm">Fokus pada: Jaringan, server, data center. Dicek: Apakah sistem selalu tersedia, aman secara fisik, dan punya *backup* yang andal?</p>
+          </div>
+          <div class="bg-white rounded-lg shadow-lg p-6 transform transition duration-300 hover:shadow-xl hover:-translate-y-1">
+            <h4 class="font-bold text-lg mb-2 text-blue-700">3. Audit Pengembangan Sistem (SDLC)</h4>
+            <p class="text-sm">Fokus pada: Proyek pembuatan sistem baru. Dicek: Apakah proses pengembangan dan pengujiannya sudah aman, teratur, dan sesuai kebutuhan bisnis?</p>
+          </div>
+          <div class="bg-white rounded-lg shadow-lg p-6 transform transition duration-300 hover:shadow-xl hover:-translate-y-1">
+            <h4 class="font-bold text-lg mb-2 text-blue-700">4. Audit Tata Kelola</h4>
+            <p class="text-sm">Fokus pada: Aturan main perusahaan (COBIT/kerangka lain). Dicek: Apakah aturan yang dibuat sudah dijalankan dan efektif?</p>
+          </div>
+        </div>
+
+        <!-- Siklus Pelaksanaan Audit -->
+        <h3 class="text-2xl font-semibold text-gray-800 mb-6">4 Langkah Siklus Audit SI (Klik untuk Detail)</h3>
+        <p class="mb-6">Auditor SI selalu melalui empat tahap ini untuk menjamin hasil yang akurat:</p>
+        <!-- Stepper HTML -->
+        <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 md:space-x-4">
+          <!-- Step 1 -->
+          <div class="audit-step flex-1 text-center cursor-pointer w-full" data-step="step-1">
+            <div class="step-circle w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto font-bold text-lg">1</div>
+            <p class="mt-2 font-semibold">Perencanaan</p>
+          </div>
+          <div class="flex-1 w-full h-1 bg-gray-300 hidden md:block"></div>
+          <!-- Step 2 -->
+          <div class="audit-step flex-1 text-center cursor-pointer w-full" data-step="step-2">
+            <div class="step-circle w-12 h-12 bg-gray-300 text-gray-800 rounded-full flex items-center justify-center mx-auto font-bold text-lg">2</div>
+            <p class="mt-2 font-medium text-gray-600">Pengujian</p>
+          </div>
+          <div class="flex-1 w-full h-1 bg-gray-300 hidden md:block"></div>
+          <!-- Step 3 -->
+          <div class="audit-step flex-1 text-center cursor-pointer w-full" data-step="step-3">
+            <div class="step-circle w-12 h-12 bg-gray-300 text-gray-800 rounded-full flex items-center justify-center mx-auto font-bold text-lg">3</div>
+            <p class="mt-2 font-medium text-gray-600">Pelaporan</p>
+          </div>
+          <div class="flex-1 w-full h-1 bg-gray-300 hidden md:block"></div>
+          <!-- Step 4 -->
+          <div class="audit-step flex-1 text-center cursor-pointer w-full" data-step="step-4">
+            <div class="step-circle w-12 h-12 bg-gray-300 text-gray-800 rounded-full flex items-center justify-center mx-auto font-bold text-lg">4</div>
+            <p class="mt-2 font-medium text-gray-600">Tindak Lanjut</p>
+          </div>
+        </div>
+        <!-- Konten Detail Stepper -->
+        <div id="audit-step-details" class="mt-6 p-6 bg-white rounded-lg shadow-lg">
+          <!-- Konten akan diisi oleh JavaScript -->
+        </div>
+      </section>
+
+      <!-- Bagian 4: Manajemen Risiko & Kontrol -->
+      <section id="risiko-kontrol" class="mb-16 scroll-mt-24">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b-2 border-blue-500 pb-2">Mengelola Bahaya: Risiko TI (dalam Domain SI) dan Kontrol Internal</h2>
+        <p class="text-lg text-gray-600 mb-8">Risiko TI (seperti diretas atau data hilang) harus dikelola. Kontrol internal adalah tindakan praktis yang kita lakukan untuk mengurangi risiko tersebut.</p>
+        <div class="grid md:grid-cols-2 gap-8 items-start">
+          <!-- Pengelolaan Risiko TI -->
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-2xl font-semibold text-gray-800 mb-4">4 Opsi Respons Risiko TI (Tugas Manajer SI)</h3>
+            <p class="mb-4">Setelah risiko diidentifikasi dan diukur (Risiko = Kemungkinan x Dampak), kita harus memilih cara meresponsnya:</p>
+            <div class="space-y-3 mb-6">
+              <div class="p-3 bg-gray-100 rounded-lg"><strong>1. Identifikasi Risiko:</strong> Mengenali ancaman (Malware, *phishing*).</div>
+              <div class="p-3 bg-gray-100 rounded-lg"><strong>2. Analisis Risiko:</strong> Mengukur Kemungkinan dan Dampak.</div>
+              <div class="p-3 bg-gray-100 rounded-lg"><strong>3. Respons Risiko:</strong> Tentukan 1 dari 4 pilihan di bawah.</div>
+            </div>
+
+            <h4 class="font-semibold mb-3">Opsi Respons:</h4>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <button class="risk-tab py-2 px-4 rounded-full text-sm font-medium bg-blue-600 text-white" data-target="risk1">Hindari (Avoid)</button>
+              <button class="risk-tab py-2 px-4 rounded-full text-sm font-medium bg-gray-200 text-gray-700" data-target="risk2">Alihkan (Transfer)</button>
+              <button class="risk-tab py-2 px-4 rounded-full text-sm font-medium bg-gray-200 text-gray-700" data-target="risk3">Kurangi (Mitigate)</button>
+              <button class="risk-tab py-2 px-4 rounded-full text-sm font-medium bg-gray-200 text-gray-700" data-target="risk4">Terima (Accept)</button>
+            </div>
+            <div id="risk-content" class="bg-gray-100 p-4 rounded-lg min-h-[100px]">
+              <div id="risk1" class="risk-pane">
+                <h5 class="font-bold text-lg">Hindari (Avoid)</h5>
+                <p>Cara paling aman: tidak melakukan aktivitas yang menimbulkan risiko tersebut sama sekali.</p>
+              </div>
+              <div id="risk2" class="risk-pane hidden">
+                <h5 class="font-bold text-lg">Alihkan (Transfer)</h5>
+                <p>Mengalihkan dampak kerugian ke pihak lain, misalnya membeli asuransi siber.</p>
+              </div>
+              <div id="risk3" class="risk-pane hidden">
+                <h5 class="font-bold text-lg">Kurangi (Mitigate)</h5>
+                <p>Menerapkan Kontrol SI (seperti *firewall* atau antivirus) untuk mengurangi kemungkinan risiko terjadi.</p>
+              </div>
+              <div id="risk4" class="risk-pane hidden">
+                <h5 class="font-bold text-lg">Terima (Accept)</h5>
+                <p>Menerima risiko sisa (*residual risk*) yang tersisa, biasanya karena biaya mitigasinya terlalu mahal.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kontrol SI Internal -->
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-2xl font-semibold text-gray-800 mb-4">Dua Jenis Kontrol SI Internal</h3>
+            <p class="mb-6">Kontrol adalah prosedur harian yang memastikan keamanan dan integritas data.</p>
+            <div class="space-y-4">
+              <div>
+                <h4 class="font-bold text-lg text-blue-700 mb-2">1. Kontrol Umum (General Controls)</h4>
+                <p class="mb-2">Berlaku untuk <strong class="text-gray-900">seluruh</strong> lingkungan TI perusahaan.</p>
+                <p class="text-sm"><strong>Contoh:</strong> <span class="font-semibold">Pemisahan Tugas</span> (Misal: orang yang input data beda dengan yang setujui), aturan akses, rencana pemulihan bencana (DRP).</p>
+              </div>
+              <hr />
+              <div>
+                <h4 class="font-bold text-lg text-blue-700 mb-2">2. Kontrol Aplikasi (Application Controls)</h4>
+                <p class="mb-2">Tertanam langsung di <strong class="text-gray-900">dalam</strong> aplikasi (software) tertentu.</p>
+                <p class="text-sm"><strong>Contoh:</strong> Validasi input (memastikan angka diisi di kolom harga), total kontrol (*control totals*) untuk memastikan tidak ada data yang hilang saat diproses.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 5: Isu Krusial Kontemporer -->
+      <section id="isu-modern" class="mb-16 scroll-mt-24">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b-2 border-blue-500 pb-2">Isu Terbaru: Tantangan Auditor di Era Digital</h2>
+        <p class="text-lg text-gray-600 mb-8">Auditor dan Tata Kelola harus beradaptasi dengan teknologi baru. Inilah tiga isu yang paling sering dibahas saat ini:</p>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">1. Mengatur Data (Data Governance)</h3>
+            <p>
+              Fokus bergeser dari mengelola sistem, ke mengelola *data* itu sendiri. Ini termasuk memastikan data berkualitas, mudah diakses, dan yang paling penting:
+              <strong class="text-blue-700">Patuhi Aturan Privasi Data</strong> (seperti UU PDP).
+            </p>
+          </div>
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">2. Audit di Cloud Computing</h3>
+            <p>Data dan server ada di luar kantor (di Cloud). Tantangannya: Bagaimana mengaudit keamanan, ketersediaan, dan kepatuhan penyedia layanan Cloud (AWS/Google/Azure) yang kita gunakan?</p>
+          </div>
+          <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">3. Otomasi dan AI dalam Audit</h3>
+            <p>Auditor kini menggunakan AI untuk menganalisis miliaran transaksi secara real-time (*Continuous Auditing*), membuat proses audit lebih cepat, efisien, dan lebih akurat dalam menemukan kecurangan atau anomali.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 6: Kesimpulan -->
+      <section id="kesimpulan" class="mb-16 scroll-mt-24">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b-2 border-blue-500 pb-2">Intisari: Poin Penting yang Harus Diingat</h2>
+        <p class="text-lg text-gray-600 mb-8">Ringkasan cepat dari seluruh materi mata kuliah ini.</p>
+        <div class="bg-white rounded-lg shadow-lg p-8">
+          <ul class="list-disc list-inside space-y-3 text-lg">
+            <li>Tata Kelola SI (Governance) adalah tentang <strong class="text-blue-700">Arah, Nilai, dan Keputusan Strategis.</strong></li>
+            <li>Audit SI adalah mekanisme <strong class="text-blue-700">Pengecekan (Verifikasi)</strong> untuk memberikan keyakinan bahwa TI sudah berjalan benar.</li>
+            <li>COBIT itu adalah <strong class="text-blue-700">Panduan Terbaik</strong>, tapi penerapannya harus fleksibel dan disesuaikan dengan kondisi perusahaan.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center p-6 bg-gray-800 text-gray-300 mt-12">
+      <p>Aplikasi Interaktif Mata Kuliah Sistem Informasi - Semester 5</p>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Logika Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetElement = document.querySelector(this.getAttribute('href'));
+            if (targetElement) {
+              targetElement.scrollIntoView({
+                behavior: 'smooth',
+              });
+            }
+          });
+        });
+
+        // Logika Tab Interaktif (generik)
+        function setupTabs(tabSelector, paneSelector, activeTabClass, inactiveTabClass) {
+          const tabs = document.querySelectorAll(tabSelector);
+          const panes = document.querySelectorAll(paneSelector);
+
+          tabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+              const targetId = tab.dataset.target;
+
+              tabs.forEach((t) => {
+                t.classList.remove(...activeTabClass);
+                t.classList.add(...inactiveTabClass);
+              });
+              tab.classList.add(...activeTabClass);
+              tab.classList.remove(...inactiveTabClass);
+
+              panes.forEach((pane) => {
+                if (pane.id === targetId) {
+                  pane.classList.remove('hidden');
+                } else {
+                  pane.classList.add('hidden');
+                }
+              });
+            });
+          });
+        }
+
+        // Inisialisasi Tab COBIT EDM
+        setupTabs('.edm-tab', '.edm-pane', ['bg-blue-600', 'text-white'], ['bg-gray-200', 'text-gray-700']);
+
+        // Inisialisasi Tab Respons Risiko
+        setupTabs('.risk-tab', '.risk-pane', ['bg-blue-600', 'text-white'], ['bg-gray-200', 'text-gray-700']);
+
+        // Logika Stepper Siklus Audit
+        const auditSteps = document.querySelectorAll('.audit-step');
+        const stepDetailsContainer = document.getElementById('audit-step-details');
+
+        const stepData = {
+          'step-1': {
+            title: '1. Perencanaan (Planning): Menentukan Fokus',
+            points: [
+              'Menetapkan tujuan dan batas audit (lingkup).',
+              'Mencari tahu latar belakang (aturan, struktur) perusahaan.',
+              'Melakukan Analisis Risiko untuk memprioritaskan area yang paling bahaya untuk diaudit.',
+              'Output akhirnya: Program Audit.',
+            ],
+          },
+          'step-2': {
+            title: '2. Pengujian Lapangan (Fieldwork): Mengumpulkan Bukti',
+            points: [
+              'Melakukan wawancara, observasi, dan pengujian terhadap kontrol.',
+              'Pengujian Kepatuhan (Compliance Testing): Apakah aturan sudah ditaati?',
+              'Pengujian Substantif (Substantive Testing): Apakah data dan laporan yang dihasilkan sistem sudah benar dan akurat?',
+              'Menggunakan alat bantu seperti Teknik Audit Berbantuan Komputer (CAATTs).',
+            ],
+          },
+          'step-3': {
+            title: '3. Pelaporan (Reporting): Menyampaikan Temuan',
+            points: [
+              'Menyajikan semua temuan (kekurangan), kesimpulan audit, dan memberikan rekomendasi perbaikan.',
+              'Temuan dikelompokkan berdasarkan tingkat bahaya (material, signifikan, minor).',
+              'Laporan harus praktis, mudah dibaca, dan berorientasi pada solusi.',
+            ],
+          },
+          'step-4': {
+            title: '4. Tindak Lanjut (Follow-Up): Memastikan Perbaikan',
+            points: ['Memastikan pihak manajemen perusahaan telah benar-benar menerapkan rekomendasi yang diberikan auditor.', 'Memverifikasi bahwa masalah audit yang ditemukan sebelumnya telah diselesaikan.'],
+          },
+        };
+
+        function updateAuditStep(stepId) {
+          const details = stepData[stepId];
+          if (details) {
+            stepDetailsContainer.innerHTML = `
+                        <h4 class="font-bold text-lg text-blue-700 mb-3">${details.title}</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            ${details.points.map((p) => `<li>${p}</li>`).join('')}
+                        </ul>
+                    `;
+          }
+
+          auditSteps.forEach((s) => {
+            const circle = s.querySelector('.step-circle');
+            const text = s.querySelector('p');
+            if (s.dataset.step === stepId) {
+              circle.classList.remove('bg-gray-300', 'text-gray-800');
+              circle.classList.add('bg-blue-600', 'text-white');
+              text.classList.remove('font-medium', 'text-gray-600');
+              text.classList.add('font-semibold', 'text-gray-900');
+            } else {
+              circle.classList.add('bg-gray-300', 'text-gray-800');
+              circle.classList.remove('bg-blue-600', 'text-white');
+              text.classList.add('font-medium', 'text-gray-600');
+              text.classList.remove('font-semibold', 'text-gray-900');
+            }
+          });
+        }
+
+        auditSteps.forEach((step) => {
+          step.addEventListener('click', () => {
+            updateAuditStep(step.dataset.step);
+          });
+        });
+
+        // Inisialisasi tampilan awal
+        if (auditSteps.length > 0) {
+          updateAuditStep('step-1');
+        }
+        if (document.querySelectorAll('.edm-tab').length > 0) {
+          document.querySelector('.edm-tab[data-target="edm1"]').click();
+        }
+        if (document.querySelectorAll('.risk-tab').length > 0) {
+          document.querySelector('.risk-tab[data-target="risk1"]').click();
+        }
+      });
+    </script>
+  </body>
+</html>
